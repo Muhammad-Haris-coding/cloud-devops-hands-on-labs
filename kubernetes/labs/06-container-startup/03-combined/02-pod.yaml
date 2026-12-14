@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: startup-report
+  namespace: desc-startup-3
+spec:
+  restartPolicy: Never
+  containers:
+  - name: report
+    image: busybox:1.36.1
+    command:
+    - printf
+    args:
+    - service=%s channel=%s pod=%s\n
+    - $(SERVICE)
+    - $(CHANNEL)
+    - $(POD_NAME)
+    env:
+    - name: SERVICE
+      value: billing
+    - name: CHANNEL
+      value: canny
+    - name: POD_NAME
+      valueFrom:
+        fieldRef:
+          fieldPath: metadata.name

@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    ports:
+    - 127.0.0.1:${APP_PORT:-8083}:5000
+    environment:
+    - REDIS_HOST=${REDIS_HOST}
+    - REDIS_PORT=${REDIS_PORT}
+  redis:
+    image: redis:alpine

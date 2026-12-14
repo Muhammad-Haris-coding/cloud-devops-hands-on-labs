@@ -1,0 +1,7 @@
+services:
+  site:
+    image: nginx:alpine
+    ports:
+    - 127.0.0.1:8088:80
+    volumes:
+    - ./index.html:/usr/share/nginx/html/index.html:ro

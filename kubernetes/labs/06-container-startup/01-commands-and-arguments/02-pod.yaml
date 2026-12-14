@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: startup-report
+  namespace: desc-startup-1
+spec:
+  restartPolicy: Never
+  containers:
+  - name: report
+    image: busybox:1.36.1
+    command:
+    - printf
+    args:
+    - service=%s mode=%s\n
+    - billing
+    - audit mode

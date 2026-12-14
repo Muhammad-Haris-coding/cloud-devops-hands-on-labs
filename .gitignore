@@ -1,0 +1,45 @@
+# Local environment, secret inputs, and authentication state
+.env
+.env.*
+!.env.example
+.envrc
+*.local.yaml
+*.local.yml
+secrets/
+credentials.xml
+credentials.json
+credentials.yml
+credentials.yaml
+kubeconfig
+*.kubeconfig
+.kube/
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+# Runtime data, output, and backups
+*.db
+*.sqlite*
+*.dump
+*.log
+*.tfstate*
+.bash_history
+.zsh_history
+workspace/
+backup/
+private-backup/
+reports/
+*.tar
+*.tar.*
+*.tgz
+*.zip
+# Generated files
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
